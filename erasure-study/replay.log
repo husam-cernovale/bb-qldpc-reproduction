@@ -1,0 +1,39 @@
+Python 3.12.16
+v24.24.0
+72 [36, 0, 0, 12, 0, 0, 36] [36, 0, 0, 12, 0, 0, 36] 12
+6 [72, 0, 0, 12, 0, 0, 72] 156
+7 [2160, 2592, 0, 396, 396, 0, 2592, 2160] 10296
+90 [9, 0, 0, 0, 135, 0, 315, 90, 0, 0, 9] [9, 0, 0, 90, 315, 0, 135, 0, 0, 0, 9] 0
+10 [18, 0, 0, 90, 450, 0, 450, 90, 0, 0, 18] 1116
+11 [630, 810, 0, 3420, 21330, 18450, 18450, 21330, 3420, 0, 810, 630] 89280
+108 [0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0] 0
+10 [0, 0, 0, 0, 54, 0, 54, 0, 0, 0, 0] 108
+11 [0, 0, 0, 0, 2592, 2700, 2700, 2592, 0, 0, 0, 0] 10584
+144 [36, 0, 0, 72, 360, 288, 372, 288, 360, 72, 0, 0, 36] [36, 0, 0, 72, 360, 288, 372, 288, 360, 72, 0, 0, 36] 12
+12 [72, 0, 0, 144, 720, 576, 732, 576, 720, 144, 0, 0, 72] 3756
+13 [4320, 5184, 0, 9072, 56016, 86400, 86904, 86904, 86400, 56016, 9072, 0, 5184, 4320] 495792
+PASS: recomputation byte-identical
+test_block_only_108 (__main__.Tests.test_block_only_108) ... ok
+test_regression (__main__.Tests.test_regression) ... ok
+test_restricted_ranks (__main__.Tests.test_restricted_ranks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.389s
+
+OK
+PASS 72 X supports 84 nodes 16529
+PASS 72 Z supports 84 nodes 15432
+PASS 72 erasures 6 uncorrectable 156
+PASS 72 erasures 7 uncorrectable 10296
+PASS 90 X supports 558 nodes 2140225
+PASS 90 Z supports 558 nodes 2393471
+PASS 90 erasures 10 uncorrectable 1116
+PASS 90 erasures 11 uncorrectable 89280
+PASS 108 X supports 54 nodes 3189322
+PASS 108 Z supports 54 nodes 1944564
+PASS 108 erasures 10 uncorrectable 108
+PASS 108 erasures 11 uncorrectable 10584
+PASS 144 X supports 1884 nodes 46324240
+PASS 144 Z supports 1884 nodes 23068668
+PASS 144 erasures 12 uncorrectable 3756
+PASS 144 erasures 13 uncorrectable 495792

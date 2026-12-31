@@ -1,0 +1,68 @@
+Python 3.12.16
+v24.24.0
++ python3 -B reproduce.py --check results/reference.json
+n=72  ranks=(30,30)  k=12  dX=6  dZ=6  d=6
+  X  62269 halves, 61165 groups, 1200 pairs, 36 stabilizers, 84 logical supports
+  Z  62269 halves, 61165 groups, 1200 pairs, 36 stabilizers, 84 logical supports
+n=90  ranks=(41,41)  k=8  dX=10  dZ=10  d=10
+n=144  ranks=(66,66)  k=12  dX=12  dZ=12  d=12
+PASS: byte-identical recomputation
++ python3 -B check_pairs.py
+PASS n=72 dX,dZ <= 6 shared=[18]
+PASS n=90 dX,dZ <= 10 shared=[0, 9, 18, 27, 36]
+PASS n=144 dX,dZ <= 12 shared=[0]
++ python3 -B -m unittest discover -s tests -v
+test_commuting_pair_with_zero_syndromes (test_pairs.Certificates.test_commuting_pair_with_zero_syndromes) ... ok
+test_duplicate_site (test_pairs.Certificates.test_duplicate_site) ... ok
+test_every_single_site_replacement (test_pairs.Certificates.test_every_single_site_replacement) ... ok
+test_invalid_site_types_and_bounds (test_pairs.Certificates.test_invalid_site_types_and_bounds) ... ok
+test_pairs_against_binary_model (test_pairs.Certificates.test_pairs_against_binary_model) ... ok
+test_eight_directions_against_all_masks (test_reproduction.ExhaustiveControls.test_eight_directions_against_all_masks) ... ok
+test_multiplicity_with_overlapping_halves (test_reproduction.ExhaustiveControls.test_multiplicity_with_overlapping_halves) ... ok
+test_no_false_equality_at_cap (test_reproduction.ExhaustiveControls.test_no_false_equality_at_cap) ... ok
+test_periodic_search_against_all_masks (test_reproduction.ExhaustiveControls.test_periodic_search_against_all_masks) ... ok
+test_bad_width (test_reproduction.Matrices.test_bad_width) ... ok
+test_dimensions_and_binary_checks (test_reproduction.Matrices.test_dimensions_and_binary_checks) ... ok
+test_gf2_span_dependent_rows (test_reproduction.Matrices.test_gf2_span_dependent_rows) ... ok
+test_known_rows (test_reproduction.Matrices.test_known_rows) ... ok
+test_mutation_rejected (test_reproduction.Matrices.test_mutation_rejected) ... ok
+test_shift_orientation_and_wrap (test_reproduction.Matrices.test_shift_orientation_and_wrap) ... ok
+test_page_two_counts_and_check_exclusion (test_reproduction.Replay.test_page_two_counts_and_check_exclusion) ... ok
+test_published_pair_and_all_one_bit_changes (test_reproduction.Replay.test_published_pair_and_all_one_bit_changes) ... ok
+test_reference_bytes (test_reproduction.Replay.test_reference_bytes) ... ok
+test_six_distances_and_witnesses (test_reproduction.Replay.test_six_distances_and_witnesses) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.700s
+
+OK
++ python3 -B reproduce.py --check <temporary>/altered.json
+PASS: modified reference rejected
++ node verify.mjs
+PASS n=72 X rank=30 d=6 lower-bound nodes=1101
+PASS n=72 Z rank=30 d=6 lower-bound nodes=1061
+PASS n=90 X rank=41 d=10 lower-bound nodes=172412
+PASS n=90 Z rank=41 d=10 lower-bound nodes=195472
+PASS n=144 X rank=66 d=12 lower-bound nodes=4482611
+PASS n=144 Z rank=66 d=12 lower-bound nodes=2718866
++ python3 -B tests/altered_records.py
+REJECTED negative visits
+REJECTED positive wrong visits
+REJECTED unsupported enumeration
+REJECTED unknown metadata
+REJECTED reversed witness
+REJECTED duplicate site
+REJECTED site outside grid
+REJECTED stabilizer as witness
+REJECTED nonzero syndrome
+REJECTED wrong rank
+REJECTED wrong digest
+REJECTED wrong cap
+REJECTED wrong lower bound
+REJECTED wrong distance
+REJECTED invented multiplicity
+REJECTED repeated logical
+REJECTED wrong overlap count
+REJECTED duplicate key
+PASS: rejected 18 altered records
+All requested checks passed.
